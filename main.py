@@ -32,7 +32,6 @@ def parse_args():
 def print_banner():
     print("\n" + "="*65)
     print("   PERSONALIZED LEARNING SYSTEM")
-    print("   Group 9 — Alishbah · Adeel · M.Umer · M.Umer Bhatti")
     print("   All Three ML Paradigms: Supervised + Unsupervised + RL")
     print("="*65 + "\n")
 

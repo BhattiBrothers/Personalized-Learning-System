@@ -1,5 +1,4 @@
 # Personalized Learning System
-**Group 9** — Alishbah Shahid · Adeel Siddique · M. Umer · M. Umer Bhatti
 
 A multi-paradigm ML system that predicts student grades, segments learners by behaviour, and dynamically recommends content difficulty.
 
