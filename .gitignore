@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+<<<<<<< HEAD
 *.pyo
 .Python
 *.egg-info/
@@ -26,3 +27,30 @@ data/raw/*.zip_old
 # OS
 .DS_Store
 Thumbs.db
+=======
+*$py.class
+.pytest_cache/
+.venv/
+env/
+venv/
+
+# Machine Learning
+mlruns/
+models/*.pkl
+models/*.npz
+data/processed/*.csv
+data/raw/*.csv
+
+# System / IDE
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary Word Files
+~$*.docx
+claude session id.txt
+
+# Backups
+dashboard/app_pro_v1.py
+>>>>>>> 2b7f9e8 (Initial commit: LuminaLearn AI Pro Suite complete)

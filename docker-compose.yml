@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+
+  api:
+    build: .
+    container_name: pls_api
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app/src
+    depends_on:
+      - mlflow
+
+  dashboard:
+    build: .
+    container_name: pls_dashboard
+    command: python -m streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app/src
+    depends_on:
+      - api
+
+  mlflow:
+    build: .
+    container_name: pls_mlflow
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+
+# Access after docker-compose up --build:
+#   Dashboard : http://localhost:8501
+#   API Docs  : http://localhost:8000/docs
+#   MLflow UI : http://localhost:5000

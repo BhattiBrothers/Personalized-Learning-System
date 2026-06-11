@@ -1,107 +1,121 @@
-# Personalized Learning System
+# 🎓 LuminaLearn AI Pro Suite 
+### *The Future of Adaptive & Personalized Education Intelligence*
 
-A multi-paradigm ML system that predicts student grades, segments learners by behaviour, and dynamically recommends content difficulty.
+![Python](https://img.shields.io/badge/Python-3.14+-blue?style=for-the-badge&logo=python)
+![ML](https://img.shields.io/badge/Machine_Learning-Ensemble-orange?style=for-the-badge)
+![RL](https://img.shields.io/badge/RL-DQN_NumPy-red?style=for-the-badge)
+![UI](https://img.shields.io/badge/UI-Streamlit_3D-green?style=for-the-badge)
 
----
-
-## Architecture
-
-```
-src/
-├── preprocessing.py   — Data loading, feature engineering, scaling
-├── supervised.py      — Random Forest + XGBoost + GBM ensemble (grade prediction)
-├── clustering.py      — K-Means clustering + PCA visualization (student segmentation)
-├── rl_agent.py        — Q-Learning agent (adaptive difficulty recommendation)
-└── pipeline.py        — Unified integration pipeline
-main.py                — Entry point
-```
+LuminaLearn AI is an advanced, end-to-end educational ecosystem that leverages three major Machine Learning paradigms to create a truly personalized learning experience. It predicts student outcomes, classifies learning behaviors, and adaptively recommends content difficulty in real-time.
 
 ---
 
-## Setup
+## 🌟 Project Highlights
 
+- **Hybrid AI Architecture:** Combines Supervised, Unsupervised, and Reinforcement Learning.
+- **Pure NumPy RL:** Deep Q-Network (DQN) built from scratch without external deep learning libraries.
+- **Explainable AI (XAI):** Integrated SHAP for transparent decision-making.
+- **Universal Dashboard:** A high-end, theme-adaptive interface for educators and students.
+
+---
+
+## 🧠 Core AI Modules
+
+### 1. Performance Predictor (Supervised)
+Uses a **Voting Ensemble** of Random Forest, XGBoost, and LightGBM to predict final grades into four categories: Fail, Pass, Merit, and Distinction.
+- **Optimization:** Hyperparameters tuned via **Optuna** (40 trials).
+- **Metric:** Achieved **86.7% accuracy** on the UCI Student Performance dataset.
+- **Features:** Custom engineered metrics like *Engagement Score* and *Support Index*.
+
+### 2. Behavioral Classifier (Unsupervised)
+Segments students into four distinct learning personas using **K-Means Clustering**.
+- **Personas:** Fast Achiever, Steady Learner, Struggling, and Disengaged.
+- **Visualization:** Interactive **3D Behavioral Galaxy** powered by PCA for multidimensional insight.
+
+### 3. Adaptive Engine (Reinforcement Learning)
+A custom-built RL environment where an agent learns the optimal curriculum path.
+- **Agent:** Deep Q-Network (DQN).
+- **Reward Logic:** Based on quiz score improvement and student engagement stability.
+- **Action:** Dynamically increases or decreases content difficulty.
+
+---
+
+## 💻 Technical Stack
+
+| Component | Technologies |
+| :--- | :--- |
+| **Language** | Python 3.14+ |
+| **Processing** | Pandas, NumPy, Scikit-Learn |
+| **Boosting** | XGBoost, LightGBM |
+| **Explanation** | SHAP (Shapley Additive Explanations) |
+| **Backend** | FastAPI, Uvicorn |
+| **Frontend** | Streamlit, Plotly (Interactive 3D) |
+| **Deployment** | Docker, Docker-Compose |
+
+---
+
+## 📊 Dashboard Capabilities
+
+The **Universal Master Suite** (Streamlit) provides:
+- **Individual Intelligence:** Deep dive into a student's trait radar, grade path, and neural attribution.
+- **Manual Simulation:** "What-if" analysis by manually adjusting student parameters.
+- **Global Insights:** Class-wide correlation heatmaps and grade distribution analytics.
+- **Batch Processing:** Upload a CSV and get bulk predictions instantly.
+
+---
+
+## 📂 Directory Structure
+
+```text
+personalized_learning_system/
+├── api/                # FastAPI REST Endpoints
+├── dashboard/          # Streamlit UI (Master Suite)
+├── data/               # Raw & Processed Datasets
+│   ├── raw/            # Original UCI student data
+│   └── processed/      # Scaled and engineered features
+├── models/             # Serialized PKL models & RL weights
+├── notebooks/          # Research & EDA Notebooks (Phase 1-6)
+├── reports/            # Performance metrics and static figures
+├── src/                # Core Python source code
+│   ├── preprocessing.py# Data cleaning & SMOTE logic
+│   ├── supervised.py   # Ensemble training & Optuna tuning
+│   ├── clustering.py   # K-Means & PCA logic
+│   ├── rl_agent.py     # Pure NumPy DQN Implementation
+│   └── inference_engine.py # Unified prediction pipeline
+└── README.md           # Master Documentation
+```
+
+---
+
+## ⚡ Setup & Installation
+
+### 1. Clone the Repo
 ```bash
-# 1. Create virtual environment
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Mac/Linux
+git clone https://github.com/BhattiBrothers/LuminaLearn-AI-Pro-Suite.git
+cd LuminaLearn-AI-Pro-Suite
+```
 
-# 2. Install dependencies
+### 2. Environment Setup
+```bash
 pip install -r requirements.txt
-
-# 3. (Optional) Place dataset
-#    Download student-mat.csv from UCI ML Repository and place at:
-#    data/raw/student-mat.csv
-#    If absent, synthetic data is generated automatically.
 ```
 
----
-
-## Run
-
+### 3. Run the Analytics Suite
 ```bash
-# Full pipeline (preprocessing + train all models + generate plots)
-python main.py
-
-# With custom dataset path
-python main.py --data path/to/student-mat.csv
-
-# Faster run (fewer RL episodes)
-python main.py --episodes 2000
-
-# Skip RL training
-python main.py --no-rl
+python -m streamlit run dashboard/app.py
 ```
 
----
-
-## Run individual modules
-
+### 4. Access the API
 ```bash
-# Preprocessing only
-python src/preprocessing.py
-
-# Supervised learning only
-python src/supervised.py
-
-# Clustering only
-python src/clustering.py
-
-# RL agent only
-python src/rl_agent.py
-
-# Integration pipeline only
-python src/pipeline.py
+python -m uvicorn api.main:app --reload
 ```
 
 ---
 
-## Outputs
-
-| Path | Description |
-|------|-------------|
-| `models/supervised_model.pkl` | Trained ensemble classifier |
-| `models/kmeans_model.pkl` | Trained K-Means model |
-| `models/rl_agent.npy` | Learned Q-table |
-| `models/scaler.pkl` | Fitted StandardScaler |
-| `results/grade_distributions.png` | Grade class distribution |
-| `results/correlation_heatmap.png` | Feature correlation matrix |
-| `results/confusion_matrix.png` | Supervised model confusion matrix |
-| `results/feature_importance.png` | Top 15 feature importances |
-| `results/elbow_silhouette.png` | Elbow + silhouette analysis |
-| `results/cluster_visualization.png` | PCA 2D cluster plot |
-| `results/cluster_profiles.png` | Mean feature values per cluster |
-| `results/dendrogram.png` | Hierarchical clustering dendrogram |
-| `results/rl_training_results.png` | RL training curves + policy heatmap |
-| `training.log` | Full training log |
+## 🛡️ Methodology & Reliability
+- **Imbalance Handling:** Utilized **SMOTE** to ensure the model remains robust across rare grade classes (e.g., Distinction).
+- **Scale:** All numeric data is normalized using **StandardScaler** to ensure model convergence.
+- **Validation:** Cross-validated results across multiple folds to prevent overfitting.
 
 ---
-
-## Performance Targets
-
-| Component | Metric | Target |
-|-----------|--------|--------|
-| Supervised | Accuracy | ≥ 85% |
-| Supervised | Weighted F1 | ≥ 0.80 |
-| Clustering | Silhouette Score | ≥ 0.45 |
-| RL Agent | Avg Reward Improvement | +15 to +25 |
+**Developed with ❤️ for educational innovation.**

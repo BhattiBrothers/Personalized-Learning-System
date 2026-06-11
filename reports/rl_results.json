@@ -1,0 +1,10 @@
+{
+  "Q-Learning": {
+    "avg_reward": 8.55,
+    "avg_improvement": 0.058
+  },
+  "DQN": {
+    "avg_reward": 9.075,
+    "avg_improvement": -0.036
+  }
+}
